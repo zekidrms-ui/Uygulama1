@@ -5,7 +5,7 @@ on:
     branches: [main]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +18,7 @@ jobs:
       - name: Bagimliliklar
         run: |
           sudo apt update
-          sudo apt install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
+          sudo apt install -y git zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
           pip install buildozer "cython==0.29.36"
       - name: Ilk deneme (SDK iner, hata verebilir)
         continue-on-error: true
@@ -26,7 +26,6 @@ jobs:
       - name: Kararli build-tools kur
         run: |
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          ls $SDK
           yes | $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "build-tools;35.0.0" || yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "build-tools;35.0.0"
           ls $SDK/build-tools
       - name: Derle
