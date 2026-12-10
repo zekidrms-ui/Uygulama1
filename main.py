@@ -24,8 +24,10 @@ from kivy.clock import Clock
 # VERİTABANI VE DOSYA SİSTEMİ
 # ============================================================
 if platform == 'android':
-    DATA_DIR = os.path.join(os.environ.get('PYTHONPATH', '').split(':')[0], 'zdtodo_data')
-    if not os.path.exists(DATA_DIR):
+    try:
+        from android.storage import app_storage_path
+        DATA_DIR = os.path.join(app_storage_path(), 'zdtodo_data')
+    except Exception:
         DATA_DIR = os.path.join(os.path.expanduser('~'), 'zdtodo_data')
 else:
     DATA_DIR = os.path.join(os.path.expanduser('~'), '.zdtodo_data')
@@ -992,8 +994,13 @@ class MainScreen(BoxLayout):
 
 class ZDTodoApp(App):
     def build(self):
-        init_db()
-        return MainScreen()
+        try:
+            init_db()
+            return MainScreen()
+        except Exception:
+            import traceback
+            hata = traceback.format_exc()
+            return TextInput(text=hata, readonly=True, font_size=dp(12))
 
 if __name__ == '__main__':
     ZDTodoApp().run()
