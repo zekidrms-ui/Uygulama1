@@ -15,7 +15,7 @@ jobs:
         run: |
           sudo apt update
           sudo apt install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
-          pip install buildozer "cython==0.29.36"
+          pip install "cython==0.29.36" git+https://github.com/kivy/buildozer.git
       - name: Derle
         run: buildozer -v android debug
       - uses: actions/upload-artifact@v4
